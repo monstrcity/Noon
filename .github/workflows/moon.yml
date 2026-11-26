@@ -1,0 +1,29 @@
+name: MOON Telegram Messages
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "0 11 * * *"
+    - cron: "30 18 * * *"
+    - cron: "30 20 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Send MOON message
+        run: node send.js
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          RECEIVER_ID: "6354732221"
