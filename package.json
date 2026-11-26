@@ -1,0 +1,13 @@
+{
+  "name": "moon-love-bot",
+  "version": "2.0.0",
+  "description": "MOON - Scheduled Telegram messages",
+  "private": true,
+  "scripts": {
+    "start": "node send.js",
+    "test": "node send.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
